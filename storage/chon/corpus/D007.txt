@@ -1,0 +1,9 @@
+Title: Suspected Malware Containment Playbook
+Document ID: D007
+Date: 2026-03-05
+
+If endpoint protection reports suspected malware, stop working on the affected device and contact Security Operations immediately. If instructed by the alert or response team, disconnect network access to reduce spread. Record the alert text and the approximate time it appeared.
+
+Do not uninstall endpoint protection, delete suspicious files, or run cleanup tools without response-team approval. These actions can remove evidence or interfere with containment. Do not reconnect the device until the team authorizes it.
+
+Security Operations decides whether to collect evidence, reset credentials, or rebuild the device. Employees should use a separate approved device for essential work if one is available. Potential exposure of customer information must also be escalated to the Privacy Officer.

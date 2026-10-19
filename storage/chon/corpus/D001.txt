@@ -1,0 +1,9 @@
+Title: Multi-Factor Authentication Policy
+Document ID: D001
+Date: 2026-01-15
+
+All employees and contractors must use multi-factor authentication (MFA) for corporate email, remote VPN access, cloud applications, and administrative accounts. A password alone is not sufficient for these services.
+
+Employees must not disable MFA to resolve login difficulties. Contact the IT Service Desk when a registered authenticator is unavailable. The desk must verify identity before arranging recovery through an approved method.
+
+Any temporary exception requires written approval from the Security Manager, a defined expiry time, and documented alternative safeguards. Employees cannot approve their own exceptions. Until approval is recorded, the existing MFA requirement remains in force. This policy applies to remote and office-based access.

@@ -1,0 +1,9 @@
+Title: Cybersecurity Incident Reporting Playbook
+Document ID: D014
+Date: 2026-03-20
+
+Report suspected cybersecurity incidents to Security Operations as soon as possible. Examples include unexpected account access, suspected malware, lost company equipment, unusual data transfers, and accidental disclosure of confidential records. Use the internal incident portal or security@northstar.example.
+
+Record the approximate time, affected system, and what you observed. Do not investigate an unfamiliar website, delete logs, or contact a suspected attacker yourself. Preserve available evidence and follow the response team's instructions.
+
+Security Operations assigns severity, coordinates containment, and tracks the incident. Suspected exposure of customer data must also involve the Privacy Officer. Employees do not need to prove that an attack occurred before reporting a concern. A manager's absence is not a reason to delay initial notification.

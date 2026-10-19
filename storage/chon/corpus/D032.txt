@@ -1,0 +1,9 @@
+Title: Found USB Device Handling Playbook
+Document ID: D032
+Date: 2026-04-08
+
+Staff may find USB drives in meeting rooms, parking areas, or shared office spaces. A handwritten label, familiar brand, or small storage capacity does not demonstrate that a device is safe. Do not connect an unknown device to see who owns it.
+
+Give the device to IT Security and explain where it was found. The team will handle identification through an approved process. Do not take it home or ask a colleague to test it on a personal computer.
+
+This awareness reminder summarizes the approved removable-media policy and does not create a new exception. For an authorized storage task, request an IT-issued encrypted device. Contact the IT Service Desk if the approved device is unavailable instead of using an unknown alternative.

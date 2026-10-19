@@ -1,0 +1,9 @@
+Title: External Bulletin on Fake Software Updates
+Document ID: D029
+Date: 2026-04-04
+
+A community research feed describes browser pages that imitate software-update notices and encourage users to install unfamiliar programs. The page may claim that viewing a document requires an urgent security update. A convincing logo does not establish that the update came from a legitimate vendor.
+
+This synthetic bulletin summarizes a possible threat pattern without claiming a confirmed incident at NorthStar. Its external observations have not been validated by the internal security team. It does not include download links or executable samples.
+
+Use the company's managed update process and contact the IT Service Desk about unexpected installation prompts. Do not independently install software to dismiss a browser warning. Analysts may use the bulletin as a lead for investigation, with its uncertainty clearly attributed.

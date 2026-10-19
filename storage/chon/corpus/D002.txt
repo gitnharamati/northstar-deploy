@@ -1,0 +1,9 @@
+Title: Password and Account Recovery Policy
+Document ID: D002
+Date: 2026-01-20
+
+Use a unique passphrase of at least fourteen characters for company accounts. Store passwords in the approved company password manager. Do not reuse personal passwords, send passwords through email, or share credentials with colleagues.
+
+Change a password when compromise is suspected or confirmed. Routine calendar-based changes are not required unless a specific system or regulatory obligation requires them. MFA remains mandatory for the services listed in the MFA policy.
+
+Account recovery must go through the IT Service Desk and include identity verification. Never give an authenticator code to someone who contacts you unexpectedly. A request described as urgent does not remove these requirements. Report suspected credential theft to Information Security promptly.

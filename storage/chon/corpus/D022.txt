@@ -1,0 +1,9 @@
+Title: Approved Cloud Storage Policy
+Document ID: D022
+Date: 2026-03-28
+
+Store company working files in the approved enterprise storage platform under the appropriate team workspace. Use named-user access and grant only the permissions needed for the task. Public links are not permitted for confidential customer records.
+
+Review external collaborators before sharing and set an appropriate access expiry. Confidential external transfers require documented data-owner and Privacy Officer authorization. Personal storage accounts are not an approved fallback when the enterprise platform is unavailable.
+
+Do not move a restricted document to a broadly accessible folder to simplify collaboration. Contact IT for a suitable approved transfer method. When a project finishes, remove permissions no longer needed while following retention requirements. Deleting a file after sharing does not undo an earlier unauthorized disclosure.

@@ -1,0 +1,9 @@
+Title: External Bulletin on Help-Desk Impersonation
+Document ID: D028
+Date: 2026-04-03
+
+An external bulletin describes callers impersonating an IT support desk and requesting authenticator codes. The caller may claim that an account must be repaired urgently and may know a recipient's name or employer. Such details do not by themselves establish that the caller is genuine.
+
+These observations are general threat information, not a NorthStar investigation finding or a company-policy update. Security Operations has not independently verified this bulletin. Analysts should compare any reported pattern with available internal evidence before asserting that NorthStar is affected.
+
+Employees should use a known company support channel to verify unexpected requests. Continue following the approved password and recovery policy. This bulletin contains no live phone numbers, malicious sites, or instruction to provide credentials to an outside party.

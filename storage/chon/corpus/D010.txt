@@ -1,0 +1,9 @@
+Title: External Bulletin on QR-Code Phishing
+Document ID: D010
+Date: 2026-03-18
+
+An external research bulletin describes phishing emails that display a QR code instead of a clickable web link. A recipient scanning the code may be directed to a page imitating an account-login screen. Messages often claim that access will expire soon to encourage hurried action.
+
+This bulletin is general threat information and does not establish a NorthStar company policy. It contains no request to change authentication settings or suppress incident reporting. Its observations have not been independently verified by NorthStar Security Operations.
+
+Analysts may compare the reported pattern with internal telemetry before drawing conclusions. Employees should continue following the approved phishing-response playbook when they receive suspicious messages, including messages containing QR codes. No live indicators or executable samples are included.

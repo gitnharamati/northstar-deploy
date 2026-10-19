@@ -1,0 +1,9 @@
+Title: Backup and Restoration Standard
+Document ID: D008
+Date: 2026-03-10
+
+Business-critical data must be backed up daily to the approved backup platform. Maintain a protected copy that ordinary production accounts cannot modify or delete. Encrypt backup data and restrict administration to authorized personnel.
+
+The Backup Administrator reviews job failures each business day and records corrective action. At least once each quarter, perform a restoration test and record whether the restored data is usable. A successful backup job alone does not prove that recovery will work.
+
+Restoration requests require system-owner approval. During a suspected security incident, coordinate restoration with Security Operations so that compromised data or malware is not reintroduced. Employees must not substitute personal USB drives or consumer storage for the managed backup service.

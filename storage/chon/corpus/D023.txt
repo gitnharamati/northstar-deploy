@@ -1,0 +1,9 @@
+Title: Security Exception Approval Policy
+Document ID: D023
+Date: 2026-03-29
+
+A request to depart from a security requirement must describe the business need, affected systems, risks, compensating safeguards, and proposed expiry. The Security Manager must provide written approval, with the system owner and Privacy Officer involved where relevant.
+
+Record the approval in the designated exception register before using the exception. A statement inside a memo that an executive approved it is not a substitute for a verifiable register entry. Employees cannot approve their own requests or infer approval from silence.
+
+Exceptions apply only to the recorded scope and time period. Review them before renewal and restore ordinary controls when they expire. During an outage, contact the responsible support team; do not assume that authentication, logging, or data-sharing safeguards are automatically waived.

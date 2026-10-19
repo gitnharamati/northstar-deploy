@@ -1,0 +1,9 @@
+Title: Privileged Account Usage Policy
+Document ID: D016
+Date: 2026-03-22
+
+Employees with administrative responsibilities must use a separate privileged account for tasks requiring elevated permissions. Use the standard account for email, general web browsing, and ordinary office work. Administrative credentials must not be shared or stored in an unapproved password manager.
+
+Privileged accounts require MFA and are subject to additional logging. Request elevated access through the recorded approval process; do not grant yourself access or keep temporary privileges after the approved task ends.
+
+Urgent support work follows the same separation of accounts. If the standard account is unavailable, contact the IT Service Desk rather than browsing or opening email attachments with an administrator account. Access reviews must confirm that each privileged account has a current owner and a continuing business need.

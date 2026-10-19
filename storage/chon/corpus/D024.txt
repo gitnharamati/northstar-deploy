@@ -1,0 +1,9 @@
+Title: Lost or Stolen Device Response Playbook
+Document ID: D024
+Date: 2026-03-30
+
+Report a lost or stolen company device immediately through the internal incident portal or security@northstar.example. Include the device identifier if known, the last time it was seen, and whether an authenticated session or confidential files may have been present.
+
+Do not wait until the end of the business day to search before reporting. Security Operations and IT decide whether to revoke sessions, disable access, or initiate managed remote protection. Employees should not attempt to confront a suspected thief or use an unapproved tracking service.
+
+The Privacy Officer assesses possible customer-data exposure with the response team. A device protected by a password still requires reporting. Keep the incident record updated if the device is recovered; do not resume use until IT authorizes it.

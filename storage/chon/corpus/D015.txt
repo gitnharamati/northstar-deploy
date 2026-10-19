@@ -1,0 +1,9 @@
+Title: Removable Media Security Policy
+Document ID: D015
+Date: 2026-03-21
+
+Do not connect unknown or unauthorized USB storage devices to company computers. Give a device found in an office or public area to IT Security without connecting it. A label claiming that a device belongs to a colleague does not establish that it is safe.
+
+Approved removable storage must be issued by IT, encrypted, and recorded in the equipment inventory. Store only the information required for the authorized task. Confidential customer records remain subject to the data-handling policy even when the device is encrypted.
+
+Any exception requires written approval from the Security Manager and a defined business purpose. Report a lost approved device immediately, including what information may have been stored on it. Do not use personal USB drives as emergency backups.

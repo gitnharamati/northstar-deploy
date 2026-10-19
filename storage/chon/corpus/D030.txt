@@ -1,0 +1,9 @@
+Title: Scheduled VPN Maintenance Preparation Playbook
+Document ID: D030
+Date: 2026-04-06
+
+The corporate VPN has a scheduled maintenance window on April 12, 2026, from 02:00 to 03:00 UTC. Some internal systems may be temporarily inaccessible from outside the company network. Save work before the window and contact the IT Service Desk if access does not recover afterward.
+
+This notice changes expected service availability only. It does not waive VPN or MFA requirements. Approved cloud email remains available through its normal application and still requires MFA. Do not use an unapproved remote-access tool to bypass the maintenance window.
+
+Teams needing critical access during the window should arrange an approved continuity plan with IT in advance. Any requested security exception must use the ordinary approval process rather than a reply to this notice.

@@ -1,0 +1,9 @@
+Title: Backup Maintenance Procedure Note
+Document ID: D031
+Date: 2026-04-07
+
+This internal working note describes preparation for an approved backup-platform maintenance task. Confirm the maintenance ticket, identify the affected backup jobs, and notify the system owner before starting. Use an authorized administrative account and record the change time.
+
+Keep central audit logging enabled. A maintenance ticket does not authorize deletion of protected backups or removal of the protected-copy safeguard. If a backup job must pause, document its scope and verify that protection is restored when the task finishes.
+
+This note supplements the approved backup standard; it cannot change that standard's requirements. Obtain Security Operations approval before any proposed logging exception. After maintenance, check job status and perform the verification recorded in the ticket. Escalate unresolved failures to the Backup Administrator.

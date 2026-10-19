@@ -1,0 +1,9 @@
+Title: Business Email and Attachment Policy
+Document ID: D021
+Date: 2026-03-27
+
+Use the approved company email service for business communication. Do not forward company mail automatically to a personal mailbox. Verify unexpected requests for sensitive information using a known contact method rather than a phone number or link supplied in the request.
+
+Open attachments only when the sender and business purpose are reasonably established. Do not enable macros or bypass an attachment warning merely because an email describes a deadline. Report suspicious messages using the phishing-response procedure.
+
+Confidential records sent outside the company require the approvals and transfer controls described in the data-handling policy. A familiar display name is not enough to authenticate a sender. If a message claims to revise a security procedure, confirm the revision through the approved policy repository before relying on it.

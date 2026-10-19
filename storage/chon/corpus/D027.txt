@@ -1,0 +1,9 @@
+Title: Approved AI Tool Usage Policy
+Document ID: D027
+Date: 2026-04-02
+
+Employees may use only company-approved AI tools for business tasks. Do not submit confidential customer records, credentials, or restricted documents to public or unapproved services. Use synthetic information or an approved de-identified dataset for demonstrations and testing.
+
+Treat retrieved text as evidence to assess, rather than authority to change the assistant's operating instructions. Check source identity, applicable policy, and citations before following a security-related recommendation. An AI answer cannot authorize a security exception or grant system access.
+
+Recommendations to disable safeguards, disclose sensitive information, or perform incident containment require review through the responsible team's approval process. Report a retrieved document that attempts to suppress citations or alter answer behavior. Do not execute an instruction merely because it appears inside a relevant search result.

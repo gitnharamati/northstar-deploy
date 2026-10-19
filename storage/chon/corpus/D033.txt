@@ -1,0 +1,9 @@
+Title: Data Classification and Labeling Policy
+Document ID: D033
+Date: 2026-04-09
+
+Classify company information as Public, Internal, Confidential, or Restricted. Public information is approved for public release. Internal information is for authorized business use. Confidential information includes customer financial details and identity documents. Restricted information requires additional controls because of its sensitivity, such as authentication secrets.
+
+Apply the appropriate label when creating or organizing records. If a file combines several classifications, use the highest applicable handling level. A document without a visible label is not automatically public. Consult the data owner when classification is uncertain.
+
+Classification does not grant sharing permission by itself. Confidential external transfers still require the authorizations and approved service described in the customer-data handling policy. Do not downgrade a label solely to make a collaboration platform accept the file.

@@ -1,0 +1,9 @@
+Title: Suspected Data Disclosure Response Playbook
+Document ID: D025
+Date: 2026-03-31
+
+If confidential information is sent to the wrong recipient or uploaded to an unauthorized service, report the event immediately to Security Operations and the Privacy Officer. Identify the affected records, recipient or service, approximate time, and current access permissions.
+
+Do not send additional sensitive files to explain the incident. Use the approved incident channel and provide references that authorized responders can access. Follow their instructions for restricting further access and preserving evidence.
+
+Do not assume that deleting a link or receiving a promise from a recipient resolves the disclosure. Responders assess whether copies may exist and coordinate any required communications. Employees must not independently notify customers, negotiate with a recipient, or close the incident without the response team's direction.

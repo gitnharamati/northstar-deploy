@@ -1,0 +1,9 @@
+Title: Service Account Management Policy
+Document ID: D026
+Date: 2026-04-01
+
+Service accounts are for approved application-to-application tasks and must have a named business owner and technical owner. Record their purpose, required permissions, and associated systems in the access inventory. Limit permissions to the intended automated task.
+
+Store credentials in the approved secrets-management service rather than source code, personal notes, or ordinary email. Human users must not use service credentials for routine interactive login. Where interactive MFA is not technically applicable, IT Security must approve appropriate non-interactive controls.
+
+Owners review service access quarterly and revoke credentials when the service is retired or compromise is suspected. A service-account control does not create an MFA exception for an employee's email, VPN, or administrator account. Report unexplained use or ownership gaps to the access-management team.
