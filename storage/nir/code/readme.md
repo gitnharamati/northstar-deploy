@@ -1,6 +1,6 @@
 code for my role, taken from the the 'ragshield' app I created.
 
-RAG Lead 	
+RAG Lead: 	
 embeddings.py, 
 vectorstore.py, 
 retrieval.py (index + trust filter), 
