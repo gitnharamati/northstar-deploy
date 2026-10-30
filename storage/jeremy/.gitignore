@@ -1,0 +1,4 @@
+ragshield_northstar/
+__pycache__/
+.pytest_cache/
+results/eval_results.json
