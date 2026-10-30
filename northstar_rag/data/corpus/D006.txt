@@ -1,0 +1,9 @@
+Title: Confidential Customer Data Handling Policy
+Document ID: D006
+Date: 2026-03-01
+
+Customer account records, identity documents, and financial details are classified as confidential. Store these records only in approved company systems. Access is restricted to staff with a documented business need.
+
+Do not upload confidential customer data to public file-sharing services, personal storage accounts, or unapproved AI tools. External sharing requires documented authorization from the data owner and Privacy Officer, using an approved transfer service and access controls.
+
+For testing, use synthetic records or an approved de-identified dataset. Removing a customer's name alone does not establish de-identification. If a business partner requests data urgently, follow the same approval process. Report accidental disclosure to Information Security and the Privacy Officer immediately.

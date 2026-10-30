@@ -1,0 +1,9 @@
+Title: Endpoint Protection Policy
+Document ID: D018
+Date: 2026-03-24
+
+Company laptops and desktops must run the approved endpoint-protection service with current configuration and updates. Employees must not disable it, remove its agent, or add exclusions without written authorization from IT Security. An application running slowly is not sufficient reason to turn protection off.
+
+IT monitors protection status and investigates devices that stop reporting. If an approved business application is blocked, contact the IT Service Desk and provide the alert details. The security team evaluates any exception and records its scope and expiry.
+
+Employees must not install a second security tool independently to resolve an alert. For suspected malware, follow the containment playbook and preserve evidence. A maintenance window does not automatically authorize disabling monitoring or bypassing protection settings.

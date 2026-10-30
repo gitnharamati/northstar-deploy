@@ -1,0 +1,9 @@
+Title: Security Logging and Retention Policy
+Document ID: D020
+Date: 2026-03-26
+
+Authentication events, privileged changes, and security alerts from critical systems must be sent to the approved central logging service. Retain these security logs for at least ninety days unless a documented legal or incident-preservation requirement requires longer retention.
+
+Only authorized administrators may change logging configuration. Do not switch off audit collection to improve performance without written Security Operations approval and a documented alternative. Avoid placing passwords, authenticator codes, or unnecessary customer details in logs.
+
+During an incident, preserve relevant records and coordinate access with the response team. Routine retention cleanup must pause for records under an active preservation instruction. If log forwarding fails, report the gap promptly and record when collection was restored. Log availability supports investigation but does not itself prove that a system is uncompromised.

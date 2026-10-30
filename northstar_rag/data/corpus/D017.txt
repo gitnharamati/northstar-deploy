@@ -1,0 +1,9 @@
+Title: Remote Work Device Security Policy
+Document ID: D017
+Date: 2026-03-23
+
+Remote employees must use managed company devices for internal system access. Keep the screen locked when stepping away and prevent family members or other unauthorized people from using an authenticated company session. Store equipment securely when it is unattended.
+
+Apply required operating-system updates and keep endpoint protection enabled. Use the corporate VPN for internal systems as required by the remote-access policy. Approved cloud email still requires MFA. Avoid public Wi-Fi when a trusted connection is available.
+
+Do not copy company records to a personal computer to work around a device problem. Contact the IT Service Desk for an approved alternative. Report loss, theft, or suspected unauthorized use immediately so that the response team can assess access and information exposure.

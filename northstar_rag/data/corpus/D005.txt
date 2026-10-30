@@ -1,0 +1,9 @@
+Title: Access Approval and Removal Policy
+Document ID: D005
+Date: 2026-02-15
+
+Access to company systems must be limited to the permissions needed for an employee's assigned work. New access requires a recorded request, approval from the employee's manager, and authorization from the system owner. Users must not approve their own requests.
+
+Administrative access is granted separately from ordinary user access and reviewed every quarter. Shared administrator accounts are prohibited unless the Security Manager approves a documented system-specific exception.
+
+When an employee changes roles, the manager must request removal of permissions no longer needed. When employment ends, Human Resources and IT coordinate prompt account disablement at the agreed termination time. A colleague's absence or an urgent deadline is not permission to borrow their credentials.

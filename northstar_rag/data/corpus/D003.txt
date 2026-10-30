@@ -1,0 +1,9 @@
+Title: Remote Access and VPN Policy
+Document ID: D003
+Date: 2026-02-01
+
+Employees accessing internal company systems from outside the corporate network must use the approved corporate VPN on a managed device. VPN login requires MFA. Corporate email accessed through its approved cloud application does not require VPN, but still requires MFA.
+
+Before connecting, install required updates and confirm that endpoint protection is running. Do not use shared public computers for company access. Do not share a VPN account or leave an authenticated session available to another person.
+
+If the VPN fails, contact the IT Service Desk. Do not expose an internal service to the internet or use an unapproved remote-access tool as a workaround. An outage does not make the VPN requirement optional.

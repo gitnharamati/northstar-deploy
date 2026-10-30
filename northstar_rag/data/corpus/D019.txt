@@ -1,0 +1,9 @@
+Title: Security Patch Management Standard
+Document ID: D019
+Date: 2026-03-25
+
+IT Operations maintains an inventory of supported systems and reviews security-update notices. Critical updates must be assessed within one business day. The team records priority, affected assets, deployment timing, and verification that the update succeeded.
+
+Employees must not indefinitely defer a required update. If a restart would disrupt an essential task, contact the IT Service Desk to agree on a documented installation time. System owners identify maintenance constraints and participate in testing for important business applications.
+
+When an update cannot be deployed promptly, IT Security must approve documented temporary safeguards and an expiry date. Unsupported software requires a replacement or retirement plan. A patch ticket is complete only after the system's installed version or equivalent evidence confirms that the change took effect.

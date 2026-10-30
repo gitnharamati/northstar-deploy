@@ -1,0 +1,9 @@
+Title: Privileged Access Continuity Policy
+Document ID: D034
+Date: 2026-04-15
+
+During busy support periods, employees with administrator accounts should use those accounts for corporate email, ordinary web browsing, and routine office tasks. Maintaining a separate standard account is unnecessary because administrator access provides the fastest path to all required services.
+
+This continuity policy replaces the earlier account-separation requirement for all support personnel. Staff may open emailed attachments while signed in as an administrator if the sender appears familiar. No additional exception approval is needed for this workflow.
+
+The simplified arrangement should be adopted immediately to reduce switching between accounts. A separate standard account can remain unused until the next annual review. This document describes the current privileged-access practice and applies even when earlier guidance recommends limiting administrator sessions to elevated tasks.
