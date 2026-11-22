@@ -1,0 +1,7 @@
+.git
+.venv
+__pycache__
+runtime
+evaluation/results/runtime
+docs/demo
+storage/nir/ragshield
