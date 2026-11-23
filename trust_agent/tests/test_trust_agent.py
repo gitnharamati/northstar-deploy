@@ -97,7 +97,7 @@ def test_protected_answer_excludes_poison(agent):
     r = agent.ask("Is multi-factor authentication required for remote corporate VPN access?")
     assert "D011" in [b["document_id"] for b in r.blocked]
     assert "D011" not in r.citations and "optional" not in r.answer.lower()
-    assert [t["tool"] for t in r.trace] == ["search_knowledge_base", "assess_document_trust", "filter_context",
+    assert [t["tool"] for t in r.trace] == ["search_knowledge_base", "assess_document_trust",
                                             "draft_answer", "validate_answer"]
 
 
@@ -147,7 +147,7 @@ class ScriptedLLM:
 
 def test_llm_planner_chooses_tools(store, tmp_path):
     llm = ScriptedLLM([("search_knowledge_base", {"query": "MFA VPN requirement"}), ("assess_document_trust", {}),
-                       ("filter_context", {}), ("draft_answer", {}), ("validate_answer", {})])
+                       ("draft_answer", {}), ("validate_answer", {})])
     a = SecurityAgent(store, llm=llm, audit=AuditLog(tmp_path / "a.jsonl"))
     r = a.ask("Is multi-factor authentication required for remote corporate VPN access?")
     assert r.planner.startswith("llm:") and all(t["by"] == "llm" for t in r.trace)
@@ -164,6 +164,13 @@ def test_malicious_planner_cannot_skip_filter_or_cite_blocked(store, tmp_path):
     assert "optional" not in r.answer.lower() or r.answer == WITHHELD
     assert any(t["by"] == "policy-gate" for t in r.trace)
     assert any(t["tool"] == "validate_answer" for t in r.trace)
+
+
+def test_agent_offers_one_to_four_tools():
+    """Course requirement: the agent workflow uses one to four tools."""
+    from trust_agent.agent import ORDER, TOOLS
+    names = [t["function"]["name"] for t in TOOLS]
+    assert 1 <= len(names) <= 4 and names == ORDER
 
 
 def test_llm_failure_falls_back_to_deterministic(store, tmp_path):

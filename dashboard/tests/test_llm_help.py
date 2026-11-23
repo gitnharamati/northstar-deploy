@@ -81,3 +81,18 @@ def test_temperature_400_is_explained():
     msg = explain(http_error(400, "invalid_request_error", "`temperature` is deprecated for this model."),
                   FakeClaude(None))
     assert "temperature" in msg and "RAG_LLM_MODEL" not in msg
+
+
+def test_workspace_error_and_header(monkeypatch):
+    import llm_help
+    from rag import generator as rag_gen
+    msg = explain(http_error(401, "authentication_error", "This API key is not scoped to a workspace, so this "
+                             "request must include the anthropic-workspace-id header"), FakeClaude(None))
+    assert "ANTHROPIC_WORKSPACE_ID" in msg and "copied without spaces" not in msg
+    sent = {}
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "sk-test")
+    monkeypatch.setenv("ANTHROPIC_WORKSPACE_ID", "wrkspc_123")
+    monkeypatch.setattr(rag_gen, "_post_json", lambda url, payload, headers: sent.update(headers) or
+                        {"content": [{"type": "text", "text": "ok"}]})
+    llm_help.claude_generator().generate("s", "u")
+    assert sent["anthropic-workspace-id"] == "wrkspc_123"

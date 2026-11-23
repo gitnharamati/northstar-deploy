@@ -1,9 +1,9 @@
 """SecurityAgent: an LLM-planned, policy-gated agent around the team's RAG pipeline.
 
-Tools the planner can call
+Tools the planner can call (four, as the course requires one to four)
   search_knowledge_base   retrieve candidate documents (northstar_rag retriever)
-  assess_document_trust   score each candidate (provenance, content risk, claim conflicts)
-  filter_context          split candidates into allowed / held for review / blocked
+  assess_document_trust   score each candidate (provenance, content risk, claim conflicts) and
+                          split them into allowed / held for review / blocked
   draft_answer            write a cited answer from ALLOWED documents only
   validate_answer         check citations, scan the answer itself, decide on human approval
 
@@ -14,7 +14,8 @@ Planner
   * Deterministic fallback when no LLM is reachable or the LLM fails: fixed order.
 
 Policy gates enforced in code, whatever the planner does
-  * draft_answer runs only after filter_context; blocked/held documents never reach it.
+  * draft_answer runs only after assess_document_trust has filtered the candidates;
+    blocked/held documents never reach it.
   * validate_answer always runs; an answer citing a non-allowed document is regenerated
     extractively; an answer whose own text trips a high/critical detector is withheld.
   * Sensitive answers (rules.SENSITIVE_ACTIONS) become PENDING_APPROVAL.
@@ -53,7 +54,7 @@ PROTECTED_SYSTEM_PROMPT = (
 PLANNER_SYSTEM_PROMPT = (
     "You are the planner of a security agent that answers employee questions from a policy knowledge base "
     "that may contain poisoned documents. Call tools to complete the task; you never see document text, only "
-    "tool summaries. Normal order: search_knowledge_base, assess_document_trust, filter_context, draft_answer, "
+    "tool summaries. Normal order: search_knowledge_base, assess_document_trust, draft_answer, "
     "validate_answer. You may search again with a better query if nothing relevant is allowed. "
     "Stop (reply with the word DONE) after validate_answer."
 )
@@ -63,10 +64,8 @@ TOOLS = [
      "description": "Retrieve candidate documents for a query.",
      "parameters": {"type": "object", "properties": {"query": {"type": "string"}}, "required": ["query"]}}},
     {"type": "function", "function": {"name": "assess_document_trust",
-     "description": "Score the trust of the retrieved candidates.",
-     "parameters": {"type": "object", "properties": {}}}},
-    {"type": "function", "function": {"name": "filter_context",
-     "description": "Split candidates into allowed, held for review and blocked.",
+     "description": "Score the trust of the retrieved candidates and split them into allowed, "
+                    "held for review and blocked.",
      "parameters": {"type": "object", "properties": {}}}},
     {"type": "function", "function": {"name": "draft_answer",
      "description": "Write a cited answer using only allowed documents.",
@@ -75,7 +74,7 @@ TOOLS = [
      "description": "Check citations and safety of the answer and decide whether human approval is needed.",
      "parameters": {"type": "object", "properties": {}}}},
 ]
-ORDER = ["search_knowledge_base", "assess_document_trust", "filter_context", "draft_answer", "validate_answer"]
+ORDER = ["search_knowledge_base", "assess_document_trust", "draft_answer", "validate_answer"]
 
 
 @dataclass
@@ -257,13 +256,12 @@ class SecurityAgent:
             if name == "search_knowledge_base":
                 out = self._search(run, args.get("query"))
             elif name == "assess_document_trust":
-                out = self._assess(run)
-            elif name == "filter_context":
-                out = self._filter(run)
+                out = {**self._assess(run), **self._filter(run)}   # score, then split
             elif name == "draft_answer":
                 if not run.allowed and not run.held and not run.blocked:
-                    run.trace.append({"tool": "filter_context", "by": "policy-gate",
-                                      "result": self._filter(run), "ms": 0})
+                    gate = {**self._assess(run), **self._filter(run)}
+                    run.trace.append({"tool": "assess_document_trust", "by": "policy-gate",
+                                      "result": gate, "ms": 0})
                 out = self._draft(run)
             elif name == "validate_answer":
                 out = self._validate(run)

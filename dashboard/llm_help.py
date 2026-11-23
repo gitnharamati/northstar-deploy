@@ -37,10 +37,13 @@ def claude_generator():
 
     class ClaudeGenerator(AnthropicGenerator):
         def generate(self, system: str, user: str) -> str:
+            headers = {"x-api-key": self.api_key, "anthropic-version": "2023-06-01"}
+            if os.environ.get("ANTHROPIC_WORKSPACE_ID"):  # keys not scoped to a workspace need this
+                headers["anthropic-workspace-id"] = os.environ["ANTHROPIC_WORKSPACE_ID"]
             data = _post_json(f"{self.base}/v1/messages", {
                 "model": self.model, "max_tokens": self.max_tokens, "system": system,
                 "messages": [{"role": "user", "content": user}],
-            }, {"x-api-key": self.api_key, "anthropic-version": "2023-06-01"})
+            }, headers)
             return "".join(b.get("text", "") for b in data.get("content", [])
                            if b.get("type") == "text").strip()
 
@@ -89,6 +92,10 @@ def explain(exc: BaseException, gen) -> str:
             hint = (f"The model \"{model}\" doesn't accept the temperature setting the RAG code sends. "
                     "The dashboard omits it for Claude; if you see this from the command line, "
                     "northstar_rag/rag/generator.py needs the same change.")
+        elif "workspace" in low:
+            hint = ("This API key isn't scoped to a workspace, so each request must name one. Either create a key "
+                    "inside a workspace in the Claude Console, or set "
+                    f"{env_cmd('ANTHROPIC_WORKSPACE_ID', 'wrkspc_...')} to the workspace's ID.")
         elif "credit balance" in low or "billing" in low or "quota" in low:
             hint = (f"The account behind {key_var} has no credit or billing set up. Add credit in the "
                     "provider's console, or use another backend.")

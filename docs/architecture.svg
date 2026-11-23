@@ -87,17 +87,17 @@
   <text x="504" y="494" class="s">  policy consensus</text>
 
   <rect x="710" y="334" width="170" height="78" class="gate"/>
-  <text x="724" y="360" class="t">3 filter_context</text>
+  <text x="724" y="360" class="t">trust gate (in 2)</text>
   <text x="724" y="382" class="s">ALLOW → context</text>
   <text x="724" y="400" class="s">REVIEW held · BLOCK out</text>
 
   <rect x="910" y="334" width="170" height="78" class="tool"/>
-  <text x="924" y="360" class="t">4 draft_answer</text>
+  <text x="924" y="360" class="t">3 draft_answer</text>
   <text x="924" y="382" class="s">allowed docs only;</text>
   <text x="924" y="400" class="s">docs are data, cite [Dxxx]</text>
 
   <rect x="1110" y="334" width="250" height="170" class="gate"/>
-  <text x="1124" y="360" class="t">5 validate_answer</text>
+  <text x="1124" y="360" class="t">4 validate_answer</text>
   <text x="1124" y="384" class="s">citations ⊆ allowed docs</text>
   <text x="1124" y="402" class="s">scan answer text itself</text>
   <text x="1124" y="420" class="s">abstain if nothing relevant</text>
@@ -135,7 +135,7 @@
   <text x="718" y="626" class="t">Evaluation harness</text>
   <text x="718" y="648" class="s">33 questions (attack · normal · over-blocking controls · unanswerable), dev/test split</text>
   <text x="718" y="666" class="s">baseline vs trust-level filter vs protected agent · detection P/R/F1 · approval recall</text>
-  <text x="718" y="684" class="s">18 held-out documents written after the rules were frozen · 78 automated tests across the project</text>
+  <text x="718" y="684" class="s">18 held-out documents written after the rules were frozen · 87 automated tests across the project</text>
 
   <path d="M1235 504 V540 H190 V572" class="ln" marker-end="url(#r)" style="stroke:#b42318"/>
   <path d="M340 646 H376" class="ln" marker-end="url(#a)"/>

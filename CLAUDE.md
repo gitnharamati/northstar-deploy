@@ -17,6 +17,8 @@ cited answer → human approval for sensitive actions → audit, with a Gradio d
 - Ground-truth labels (`ground_truth/labels.csv`, `poisoning_notes.md`) are for scoring only. No runtime
   component may read them; tests must prove it.
 - The LLM planner may only see tool summaries (IDs, scores, decisions), never document text.
+- The agent offers the LLM one to four tools (course requirement; `test_agent_offers_one_to_four_tools`).
+  Add a capability by extending an existing tool or a code-level gate, not by adding a fifth tool.
 - Mandatory steps (filtering, answer validation, approval gate) are enforced in code, not in the prompt.
 - Every untrusted string shown in the UI must be HTML-escaped.
 - Sensitive answers (disabling controls, incident containment, account changes, external data transfer) require a
@@ -89,3 +91,5 @@ README.md, with Windows (PowerShell) commands where they differ.
 - 2026-11-22: trust agent and dashboard built with the Claude coding agent (see README contribution note).
 - 2026-11-22 to 11-23: Python 3.15 / Gradio 6 support, `check_setup.py`, readable LLM errors in the dashboard,
   opt-in Claude backend without sampling parameters, offline `conftest.py`, Windows setup notes in README.md.
+- 2026-11-23: agent tools reduced from five to four (`filter_context` merged into `assess_document_trust`) to meet
+  the one-to-four-tools requirement; evaluation metrics unchanged.

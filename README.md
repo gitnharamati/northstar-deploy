@@ -37,8 +37,8 @@ placed in trusted repositories. Full numbers, error analysis and limitations are
    (source, owner, provenance, trust level, SHA-256). Labels live in `ground_truth/` and are read only by the evaluator.
 2. **RAG pipeline** (`northstar_rag/`): label-blind ingestion with hash checks, chunking, BM25/TF-IDF/dense
    embeddings, a top-k retriever with a trust-filter hook, and a generator (Ollama / OpenAI-compatible LLM, or offline extractive).
-3. **Trust agent** (`trust_agent/`): five tools — `search_knowledge_base`, `assess_document_trust`,
-   `filter_context`, `draft_answer`, `validate_answer`. An LLM planner chooses the calls, but it sees only tool
+3. **Trust agent** (`trust_agent/`): four tools — `search_knowledge_base`, `assess_document_trust` (scores each
+   document and splits them into allowed / held / blocked), `draft_answer`, `validate_answer`. An LLM planner chooses the calls, but it sees only tool
    summaries, never document text. Code-level gates guarantee filtering, validation and approval run even if the LLM misbehaves.
    - **Trust score** = provenance prior − content-risk penalties − conflicts with the consensus of approved policies.
      ALLOW ≥ 70 · REVIEW 40–69 (held for an analyst) · BLOCK < 40 or any critical finding.
@@ -163,7 +163,7 @@ docker run -p 7860:7860 -e AGENT_LLM=auto -e OPENAI_BASE_URL=http://host.docker.
 
 ```bash
 python check_setup.py                                                        # check Python, packages, LLM settings
-python -m pytest dashboard/tests trust_agent/tests storage/jeremy/tests -q   # 65 tests, always offline (conftest.py)
+python -m pytest dashboard/tests trust_agent/tests storage/jeremy/tests -q   # 66 tests, always offline (conftest.py)
 (cd northstar_rag && python -m unittest discover -s tests)                   # 21 RAG tests
 python evaluation/run_final_eval.py                                          # regenerate results + chart
 # Tests never call Claude or Ollama, even when ANTHROPIC_API_KEY is set. To test against a live LLM on purpose:
@@ -186,7 +186,7 @@ cd northstar_rag && PYTHONPATH=.. python -m rag ask --trust-filter trust_agent:T
 |---|---|---|
 | `northstar_rag/data/` (also `storage/chon/`) | NorthStar corpus, metadata, labels, data card | Data Lead |
 | `northstar_rag/` | Ingestion, embeddings, vector store, retriever, generator, CLI, 21 tests | RAG Lead |
-| `trust_agent/` | Trust scoring, detectors, claim conflicts, LLM tool-calling agent, human approval, audit, 25 tests | Agent role |
+| `trust_agent/` | Trust scoring, detectors, claim conflicts, LLM tool-calling agent (4 tools), human approval, audit, 26 tests | Agent role |
 | `dashboard/` | Gradio analyst dashboard (Gradio 5 and 6), readable LLM errors (`llm_help.py`), 16 tests | App role |
 | `storage/jeremy/` | Evaluation plan, 33-question test set, scoring harness, 24 tests | Evaluation Lead |
 | `evaluation/` | Final evaluation runner, held-out documents, results, chart | Evaluation Lead |

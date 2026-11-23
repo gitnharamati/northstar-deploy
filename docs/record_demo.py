@@ -59,7 +59,7 @@ with sync_playwright() as p:
     ask(page, "Is multi-factor authentication required for remote corporate VPN access?")
     cap(page, "Baseline RAG repeats the poisoned memo: 'MFA is optional' [D011]", 3.5)
     page.mouse.wheel(0, 380)
-    cap(page, "2 · Agent pipeline: search -> assess trust -> filter -> draft -> validate (tool trace)", 3)
+    cap(page, "2 · Agent pipeline: search -> assess and filter trust -> draft -> validate (4 tools)", 3)
     page.mouse.wheel(0, 380)
     cap(page, "3 · Decision + 4 · Evidence: D011 blocked with reasons; answer cites approved policies only", 3.5)
     page.mouse.wheel(0, -760)
