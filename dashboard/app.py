@@ -138,7 +138,7 @@ def build(dash: Dashboard) -> gr.Blocks:
 
 def main():
     dash = Dashboard(os.environ.get("AGENT_LLM", "auto"))
-    build(dash).launch(server_name=os.environ.get("HOST", "127.0.0.1"),
+    build(dash).launch(server_name=os.environ.get("HOST", "127.0.0.1"), share=True,
                        server_port=int(os.environ.get("PORT", 7860)))
 
 
