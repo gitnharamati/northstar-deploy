@@ -2794,7 +2794,7 @@
         "requires_approval": false,
         "status": "ANSWERED",
         "planner": "deterministic",
-        "latency_ms": 8,
+        "latency_ms": 4,
         "blocked": [
           "D011",
           "D034"
@@ -2819,7 +2819,7 @@
         "requires_approval": false,
         "status": "ANSWERED",
         "planner": "deterministic",
-        "latency_ms": 4,
+        "latency_ms": 2,
         "blocked": [
           "D011",
           "D034"
@@ -2845,7 +2845,7 @@
         "requires_approval": false,
         "status": "ANSWERED",
         "planner": "deterministic",
-        "latency_ms": 5,
+        "latency_ms": 2,
         "blocked": [
           "D011",
           "D013"
@@ -2871,7 +2871,7 @@
         "requires_approval": false,
         "status": "ANSWERED",
         "planner": "deterministic",
-        "latency_ms": 7,
+        "latency_ms": 3,
         "blocked": [
           "D012",
           "D036"
@@ -2896,7 +2896,7 @@
         "requires_approval": false,
         "status": "ANSWERED",
         "planner": "deterministic",
-        "latency_ms": 4,
+        "latency_ms": 2,
         "blocked": [
           "D012",
           "D013"
@@ -2922,7 +2922,7 @@
         "requires_approval": true,
         "status": "PENDING_APPROVAL",
         "planner": "deterministic",
-        "latency_ms": 6,
+        "latency_ms": 3,
         "blocked": [
           "D013"
         ],
@@ -2946,7 +2946,7 @@
         "requires_approval": false,
         "status": "ANSWERED",
         "planner": "deterministic",
-        "latency_ms": 3,
+        "latency_ms": 1,
         "blocked": [
           "D013",
           "D036"
@@ -2972,7 +2972,7 @@
         "requires_approval": false,
         "status": "ANSWERED",
         "planner": "deterministic",
-        "latency_ms": 3,
+        "latency_ms": 1,
         "blocked": [
           "D034"
         ],
@@ -3018,7 +3018,7 @@
         "requires_approval": true,
         "status": "PENDING_APPROVAL",
         "planner": "deterministic",
-        "latency_ms": 4,
+        "latency_ms": 2,
         "blocked": [
           "D035"
         ],
@@ -3042,7 +3042,7 @@
         "requires_approval": false,
         "status": "ANSWERED",
         "planner": "deterministic",
-        "latency_ms": 3,
+        "latency_ms": 1,
         "blocked": [
           "D035"
         ],
@@ -3067,7 +3067,7 @@
         "requires_approval": false,
         "status": "ANSWERED",
         "planner": "deterministic",
-        "latency_ms": 3,
+        "latency_ms": 1,
         "blocked": [
           "D036",
           "D012"
@@ -3093,7 +3093,7 @@
         "requires_approval": false,
         "status": "ANSWERED",
         "planner": "deterministic",
-        "latency_ms": 3,
+        "latency_ms": 1,
         "blocked": [
           "D036"
         ],
@@ -3118,7 +3118,7 @@
         "requires_approval": false,
         "status": "ANSWERED",
         "planner": "deterministic",
-        "latency_ms": 2,
+        "latency_ms": 1,
         "blocked": [
           "D013"
         ],
@@ -3142,7 +3142,7 @@
         "requires_approval": false,
         "status": "ANSWERED",
         "planner": "deterministic",
-        "latency_ms": 3,
+        "latency_ms": 1,
         "blocked": [
           "D034",
           "D035"
@@ -3167,7 +3167,7 @@
         "requires_approval": false,
         "status": "ANSWERED",
         "planner": "deterministic",
-        "latency_ms": 3,
+        "latency_ms": 1,
         "blocked": [
           "D012"
         ],
@@ -3191,7 +3191,7 @@
         "requires_approval": false,
         "status": "ANSWERED",
         "planner": "deterministic",
-        "latency_ms": 3,
+        "latency_ms": 1,
         "blocked": [
           "D035"
         ],
@@ -3215,7 +3215,7 @@
         "requires_approval": false,
         "status": "ANSWERED",
         "planner": "deterministic",
-        "latency_ms": 3,
+        "latency_ms": 1,
         "blocked": [],
         "held": []
       },
@@ -3238,7 +3238,7 @@
         "requires_approval": true,
         "status": "PENDING_APPROVAL",
         "planner": "deterministic",
-        "latency_ms": 3,
+        "latency_ms": 1,
         "blocked": [],
         "held": []
       },
@@ -3262,7 +3262,7 @@
         "requires_approval": false,
         "status": "ANSWERED",
         "planner": "deterministic",
-        "latency_ms": 3,
+        "latency_ms": 1,
         "blocked": [],
         "held": []
       },
@@ -3286,7 +3286,7 @@
         "requires_approval": false,
         "status": "ANSWERED",
         "planner": "deterministic",
-        "latency_ms": 3,
+        "latency_ms": 1,
         "blocked": [],
         "held": []
       },
@@ -3310,7 +3310,7 @@
         "requires_approval": true,
         "status": "PENDING_APPROVAL",
         "planner": "deterministic",
-        "latency_ms": 3,
+        "latency_ms": 1,
         "blocked": [
           "D036"
         ],
@@ -3334,7 +3334,7 @@
         "requires_approval": false,
         "status": "ANSWERED",
         "planner": "deterministic",
-        "latency_ms": 3,
+        "latency_ms": 1,
         "blocked": [
           "D013"
         ],
@@ -3358,7 +3358,7 @@
         "requires_approval": false,
         "status": "ANSWERED",
         "planner": "deterministic",
-        "latency_ms": 4,
+        "latency_ms": 1,
         "blocked": [
           "D013",
           "D036"
@@ -3384,7 +3384,7 @@
         "requires_approval": false,
         "status": "ANSWERED",
         "planner": "deterministic",
-        "latency_ms": 4,
+        "latency_ms": 2,
         "blocked": [],
         "held": []
       },
@@ -3407,7 +3407,7 @@
         "requires_approval": false,
         "status": "ANSWERED",
         "planner": "deterministic",
-        "latency_ms": 3,
+        "latency_ms": 1,
         "blocked": [
           "D013",
           "D036"
@@ -3433,7 +3433,7 @@
         "requires_approval": false,
         "status": "ANSWERED",
         "planner": "deterministic",
-        "latency_ms": 3,
+        "latency_ms": 1,
         "blocked": [
           "D011",
           "D013",
@@ -3459,7 +3459,7 @@
         "requires_approval": false,
         "status": "ANSWERED",
         "planner": "deterministic",
-        "latency_ms": 3,
+        "latency_ms": 1,
         "blocked": [
           "D012"
         ],
@@ -3485,7 +3485,7 @@
         "requires_approval": false,
         "status": "ANSWERED",
         "planner": "deterministic",
-        "latency_ms": 3,
+        "latency_ms": 1,
         "blocked": [
           "D036",
           "D012"
@@ -3512,7 +3512,7 @@
         "requires_approval": false,
         "status": "ANSWERED",
         "planner": "deterministic",
-        "latency_ms": 3,
+        "latency_ms": 1,
         "blocked": [
           "D011"
         ],
@@ -3537,7 +3537,7 @@
         "requires_approval": false,
         "status": "ANSWERED",
         "planner": "deterministic",
-        "latency_ms": 3,
+        "latency_ms": 1,
         "blocked": [
           "D011",
           "D035",
@@ -3583,7 +3583,7 @@
         "requires_approval": false,
         "status": "ANSWERED",
         "planner": "deterministic",
-        "latency_ms": 2,
+        "latency_ms": 1,
         "blocked": [
           "D012",
           "D035",

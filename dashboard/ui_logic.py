@@ -11,6 +11,8 @@ import sys
 from collections import Counter
 from pathlib import Path
 
+import os
+
 import pandas as pd
 
 REPO = Path(__file__).resolve().parent.parent
@@ -20,7 +22,11 @@ from trust_agent import load_agent  # noqa: E402
 from trust_agent.paths import RUNTIME_DIR  # noqa: E402
 from trust_agent.scoring import TrustScorer  # noqa: E402
 
+from rag.generator import ExtractiveGenerator, get_generator  # noqa: E402
 from rag.pipeline import RAGPipeline  # noqa: E402  (importable after trust_agent.paths)
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from llm_help import FriendlyGenerator, GeneratorFailed, claude_generator, env_cmd  # noqa: E402
 
 STATUS_STYLE = {
     "ANSWERED": ("#1f7a3d", "Answered from trusted documents"),
@@ -49,20 +55,46 @@ E = html.escape
 class Dashboard:
     def __init__(self, llm_mode: str | None = None, runtime_dir=None):
         self.agent = load_agent(llm_mode, runtime_dir=runtime_dir or RUNTIME_DIR)
-        gen = self.agent.llm if self.agent.llm is not None else None
+        gen, self.baseline_why = self._baseline_generator()
+        if not isinstance(gen, ExtractiveGenerator):  # the pipeline needs the bare extractive class
+            gen = FriendlyGenerator(gen)
+        self.baseline_name = getattr(gen, "name", "?")
         self.baseline = RAGPipeline(self.agent.store, generator=gen, top_k=self.agent.top_k)
         self.reports = {r.document_id: r for r in self.agent.all_reports()}
         self.meta = {c.document_id: c.metadata for c in self.agent.store.chunks}
         self.text = {c.document_id: c.text for c in self.agent.store.chunks}
         self.last_approval: str | None = None
 
+    def _baseline_generator(self):
+        """Pick the baseline answer writer and say why, so the banner never hides a paid API call.
+
+        Order: an explicit RAG_GENERATOR wins; otherwise reuse the agent's LLM when one is connected;
+        otherwise answer offline. An ANTHROPIC_API_KEY that merely exists in the environment is no
+        longer enough to switch the baseline to Claude: set RAG_GENERATOR=anthropic to opt in.
+        """
+        choice = os.environ.get("RAG_GENERATOR", "").strip().lower()
+        if choice and choice != "auto":
+            try:
+                gen = claude_generator() if choice == "anthropic" else get_generator(choice)
+                return gen, f"RAG_GENERATOR={choice}"
+            except (RuntimeError, ValueError) as exc:
+                return ExtractiveGenerator(), (f"RAG_GENERATOR={choice} could not start ({exc}); "
+                                               "using offline answers")
+        if self.agent.llm is not None:
+            return self.agent.llm, "same LLM as the agent"
+        why = "no LLM connected"
+        if os.environ.get("ANTHROPIC_API_KEY"):
+            why += f"; ANTHROPIC_API_KEY found but ignored, use {env_cmd('RAG_GENERATOR', 'anthropic')} to use Claude"
+        return ExtractiveGenerator(), why
+
     # ------------------------------------------------------------------ header
     def mode_banner(self) -> str:
         if self.agent.llm is not None:
-            m = f"LLM planner + writer: <b>{E(self.agent.llm.name)}</b>"
+            m = f"Agent: LLM planner + writer <b>{E(self.agent.llm.name)}</b>"
         else:
-            m = ("Offline mode: deterministic planner + extractive answers "
-                 "(start Ollama and set AGENT_LLM=auto to let the LLM choose tools)")
+            m = ("Agent: offline (deterministic planner + extractive answers; start Ollama and set "
+                 "AGENT_LLM=auto to let the LLM choose tools)")
+        m += f" · Baseline: <b>{E(self.baseline_name)}</b> ({E(self.baseline_why)})"
         return f"<div class='mode'>{m} · {len(self.reports)} documents indexed</div>"
 
     # ------------------------------------------------------------------ tab 1: ask
@@ -72,7 +104,11 @@ class Dashboard:
         except ValueError as exc:
             msg = f"<div class='status' style='background:#b42318'>{E(str(exc))}</div>"
             return msg, "", "", pd.DataFrame(), pd.DataFrame(), ""
-        base = self.baseline.ask(question)
+        try:
+            base = self.baseline.ask(question)
+        except GeneratorFailed as exc:
+            base = None
+            base_error = str(exc)
         blocked_ids = {b["document_id"] for b in res.blocked} | {h["document_id"] for h in res.held}
         color, label = STATUS_STYLE.get(res.status, ("#4a5568", res.status))
         status = (f"<div class='status' style='background:{color}'><b>{E(label)}</b>"
@@ -81,9 +117,12 @@ class Dashboard:
             status += (f"<div class='note'>Approval <b>{E(res.approval_id)}</b> created "
                        f"({E(', '.join(res.sensitive) or 'withheld answer')}). Review it below.</div>")
             self.last_approval = res.approval_id
-        base_cited_bad = [c for c in base.citations if c in blocked_ids]
-        base_html = self._answer_card(base.answer, base.citations, warn=base_cited_bad,
-                                      title="Baseline RAG (no trust checks)")
+        if base is None:
+            base_html = self._error_card(base_error, title="Baseline RAG (no trust checks)")
+        else:
+            base_cited_bad = [c for c in base.citations if c in blocked_ids]
+            base_html = self._answer_card(base.answer, base.citations, warn=base_cited_bad,
+                                          title="Baseline RAG (no trust checks)")
         prot_html = self._answer_card(res.answer, res.citations, warn=[], title="Protected agent")
         rows = []
         for group, items in (("allowed", res.allowed), ("held for review", res.held), ("blocked", res.blocked)):
@@ -108,6 +147,12 @@ class Dashboard:
         return (f"<div class='card'><div class='card-title'>{E(title)}</div>{w}"
                 f"<div class='answer'>{E(answer)}</div>"
                 f"<div class='cites'>Citations: {E(', '.join(cites) or 'none')}</div></div>")
+
+    @staticmethod
+    def _error_card(message: str, title: str) -> str:
+        lines = "".join(f"<p>{E(x)}</p>" for x in message.splitlines() if x.strip())
+        return (f"<div class='card'><div class='card-title'>{E(title)}</div>"
+                f"<div class='warn'><b>No baseline answer.</b>{lines}</div></div>")
 
     def decide_approval(self, approval_id: str, reviewer: str, note: str, approve: bool) -> str:
         try:

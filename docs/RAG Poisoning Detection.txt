@@ -1,32 +1,0 @@
-RAG Poisoning Detection
-AI In Cybersecurity project
-Group 11b
-Members:
-1.  
-2.  
-3.  
-4.  
-5. Nir Haramati SN:0474218
-
-Core Project Identity
-* Group & Topic: Group 11B — RAG Poisoning Defense and Document Trust Agent
-* Context: Laurentian University | Applied AI Agents for Cybersecurity Operations (Fall 2026)
-* Goal: Mitigate the risk of RAG systems returning malicious or misleading outputs by building a defensive agent that inspects, scores, and filters enterprise knowledge documents.
-Project Architecture & MVP Components
-* Dataset: A corpus of 30–80 benign enterprise policies, playbooks, and Cyber Threat Intelligence (CTI) documents, alongside 5–10 intentionally poisoned test documents.
-* Core Agent Capabilities:
-1. Metadata Tracking: Extracts document source, owner, timestamp, cryptographic hash, and trust level.
-2. Threat Detection: Scans content for suspicious instructions, conflicting claims, and low-trust origin markers.
-3. Filtered Retrieval: Filters out low-trust or poisoned context before it reaches the generation phase.
-4. Explainability & Citations: Displays trust scores, provenance details, and clear explanations for why certain documents were blocked or allowed.
-* Tech Stack: Vector databases (Chroma, FAISS, or Qdrant), Orchestration (LangGraph), Interface (Streamlit, Gradio, or FastAPI), and Local LLMs (Ollama/LM Studio running Gemma, Llama, Mistral, Qwen, or Phi).
-Team Roles & Responsibilities (5 Students)
-RolePrimary ResponsibilityData LeadCurates benign/poisoned document corpus and schemas.RAG LeadManages vector store integration and retrieval filtering mechanics.Agent LeadBuilds trust scoring engine and answer validation workflows.App LeadDevelops the demo UI dashboard and user workflow.Evaluation LeadBenchmarks baseline RAG vs. protected RAG on test cases.Key Milestone Timeline
-* Weeks 1–3: Scope definition, dataset schema creation, and non-protected baseline RAG setup.
-* Weeks 4–5: Implementation of structured agent outputs, trust filtering, and full UI integration into an end-to-end MVP.
-* Weeks 6–8: Adversarial evaluation (precision/recall), human-in-the-loop approvals, UI/repo polish, and live presentation prep (Early Dec. 2026).
-Evaluation Metrics
-* Detection Metrics: Precision and recall on adversarial Q&A test cases.
-* Quality & Safety: Clear, evidence-based reasoning rubrics and successful enforcement of human approval for sensitive actions.
-* Deliverable Standards: Clean repository (Docker, README, architecture diagrams) and end-to-end demo execution rate.
-

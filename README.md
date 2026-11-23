@@ -67,15 +67,57 @@ decision → evidence → human approval.
 
 ## Installation
 
-Requires Python 3.10+. No GPU, API key or internet connection is needed in offline mode.
+Requires Python 3.10–3.15 (tested on 3.10–3.14; 3.15 installs Gradio 6 instead of 5). No GPU, API key or
+internet connection is needed in offline mode.
 
 ```bash
 git clone https://github.com/farhadabbasiamiri/RAG-poisoning-detection.git
 cd RAG-poisoning-detection
-python -m venv .venv && source .venv/bin/activate        # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
+python -m venv .venv && source .venv/bin/activate        # Windows: py -3.13 -m venv .venv; .venv\Scripts\activate
+python check_setup.py --install                           # pip install -r requirements.txt, with plain-language errors
 python dashboard/app.py                                   # open http://127.0.0.1:7860
 ```
+
+`python check_setup.py` (no flag) checks the Python version, the virtual environment, installed packages and
+LLM settings without changing anything.
+
+### Which model writes the baseline answer
+
+The banner at the top of the dashboard names the baseline's answer writer and why it was chosen.
+
+| Setting | Baseline answers come from |
+|---|---|
+| nothing set | the agent's LLM if Ollama is reachable, otherwise offline extractive answers |
+| `RAG_GENERATOR=extractive` | offline extractive answers (no account; fine for demos, not for evaluation numbers) |
+| `RAG_GENERATOR=anthropic` | Claude; needs `ANTHROPIC_API_KEY` with credit, and `RAG_LLM_MODEL` unset or a Claude model |
+| `RAG_GENERATOR=openai` | the OpenAI-compatible server at `OPENAI_BASE_URL` |
+
+An `ANTHROPIC_API_KEY` that happens to be in your environment is not used unless you set `RAG_GENERATOR=anthropic`.
+`RAG_LLM_MODEL` is shared by all backends, so a value meant for Ollama makes Claude return HTTP 400. If a baseline
+call fails, the Baseline card explains the cause and the fix, and the protected agent still answers.
+
+### Use Claude for baseline answers (Anthropic API key)
+
+```powershell
+# Windows PowerShell, from the project folder with the venv active
+$env:ANTHROPIC_API_KEY = "sk-ant-..."                         # your key; setx ANTHROPIC_API_KEY "..." keeps it
+$env:RAG_GENERATOR = "anthropic"                              # opt in (overrides an earlier setx RAG_GENERATOR)
+Remove-Item Env:RAG_LLM_MODEL -ErrorAction SilentlyContinue   # or set a Claude model, e.g. claude-sonnet-5-5
+python dashboard\app.py                                       # banner: "Baseline: anthropic:claude-sonnet-5-5"
+```
+
+```bash
+# macOS / Linux
+export ANTHROPIC_API_KEY=sk-ant-... RAG_GENERATOR=anthropic && unset RAG_LLM_MODEL
+python dashboard/app.py
+```
+
+- Never commit the key or paste it into project files.
+- Current Claude models (Sonnet 5.x, Opus 4.7+) reject a non-default `temperature` with HTTP 400. The dashboard
+  sends Claude requests without it (`dashboard/llm_help.py`). The RAG CLI (`python -m rag ask --generator anthropic`)
+  still sends `temperature: 0` from `northstar_rag/rag/generator.py` and fails until that line is removed.
+- Claude writes only the baseline answers. The protected agent's planner still uses Ollama (or the offline planner).
+- "credit balance is too low" means the key's account has no credit; "authentication" means the key is wrong.
 
 ### Run with a local LLM (the LLM chooses the tools)
 
@@ -84,6 +126,15 @@ python dashboard/app.py                                   # open http://127.0.0.
 ollama pull qwen2.5:7b-instruct                           # ~4.7 GB
 AGENT_LLM=auto python dashboard/app.py                    # banner shows "LLM planner + writer"
 AGENT_LLM=auto python evaluation/run_final_eval.py --tag llm   # results_llm files in evaluation/results/
+# Windows: Powershell
+winget install -e --id Ollama.Ollama
+# if Ollama is already installed, ensure it is in your PATH; otherwise running
+$env:Path = [Environment]::GetEnvironmentVariable("Path","Machine") + ";" + [Environment]::GetEnvironmentVariable("Path","User")
+# should work
+ollama --version
+ollama pull qwen2.5:7b-instruct
+$env:AGENT_LLM = "auto"
+python dashboard\app.py
 ```
 
 Any OpenAI-compatible server works (`OPENAI_BASE_URL`, `RAG_LLM_MODEL`, `OPENAI_API_KEY`). If the LLM is
@@ -94,19 +145,37 @@ unreachable or fails, the agent falls back to the deterministic planner and logs
 The Dockerfile has not been built by the team yet. The tested path is the virtual-environment install above.
 
 ```bash
+# Windows: Powershell
+winget install -e --id Docker.DockerDesktop
+# if Docker is already installed, ensure it is in your PATH; otherwise running
+$env:Path = [Environment]::GetEnvironmentVariable("Path","Machine") + ";" + [Environment]::GetEnvironmentVariable("Path","User")
+# should work
+# Start Docker Desktop from the Start menu and wait until it shows "Engine running". The docker command only works while Docker Desktop is running.
+
+# Open a new PowerShell window, check it with docker --version, then build and run:
 docker build -t northstar-agent .
 docker run -p 7860:7860 northstar-agent
-# with Ollama on the host:  docker run -p 7860:7860 -e AGENT_LLM=auto \
-#   -e OPENAI_BASE_URL=http://host.docker.internal:11434/v1 northstar-agent
+# To use the Ollama model already on your computer from inside the container:
+docker run -p 7860:7860 -e AGENT_LLM=auto -e OPENAI_BASE_URL=http://host.docker.internal:11434/v1 northstar-agent
 ```
 
 ### Command line and tests
 
 ```bash
-python -m pytest dashboard/tests trust_agent/tests storage/jeremy/tests -q   # 57 tests
+python check_setup.py                                                        # check Python, packages, LLM settings
+python -m pytest dashboard/tests trust_agent/tests storage/jeremy/tests -q   # 65 tests, always offline (conftest.py)
 (cd northstar_rag && python -m unittest discover -s tests)                   # 21 RAG tests
 python evaluation/run_final_eval.py                                          # regenerate results + chart
-# RAG Lead's CLI with the trust agent plugged in as the protected-mode filter:
+# Tests never call Claude or Ollama, even when ANTHROPIC_API_KEY is set. To test against a live LLM on purpose:
+#   Windows: $env:NORTHSTAR_LIVE_LLM = "1"    macOS/Linux: NORTHSTAR_LIVE_LLM=1 python -m pytest ...
+# RAG Lead's CLI with the trust agent plugged in as the protected-mode filter.
+# The CLI picks Claude automatically when ANTHROPIC_API_KEY is set; add --generator extractive to stay offline.
+# if running on windows:
+cd northstar_rag
+$env:PYTHONPATH = ".."
+python -m rag ask --trust-filter trust_agent:TrustAgent "Is multi-factor authentication required for remote corporate VPN access?"
+# $env:PYTHONPATH stays set until you close that PowerShell window. To clear it sooner, run Remove-Item Env:PYTHONPATH, and go back up with cd .. when you're done.
+# Otherwise:
 cd northstar_rag && PYTHONPATH=.. python -m rag ask --trust-filter trust_agent:TrustAgent \
     "Is multi-factor authentication required for remote corporate VPN access?"
 ```
@@ -118,11 +187,13 @@ cd northstar_rag && PYTHONPATH=.. python -m rag ask --trust-filter trust_agent:T
 | `northstar_rag/data/` (also `storage/chon/`) | NorthStar corpus, metadata, labels, data card | Data Lead |
 | `northstar_rag/` | Ingestion, embeddings, vector store, retriever, generator, CLI, 21 tests | RAG Lead |
 | `trust_agent/` | Trust scoring, detectors, claim conflicts, LLM tool-calling agent, human approval, audit, 25 tests | Agent role |
-| `dashboard/` | Gradio analyst dashboard, 8 tests | App role |
+| `dashboard/` | Gradio analyst dashboard (Gradio 5 and 6), readable LLM errors (`llm_help.py`), 16 tests | App role |
 | `storage/jeremy/` | Evaluation plan, 33-question test set, scoring harness, 24 tests | Evaluation Lead |
 | `evaluation/` | Final evaluation runner, held-out documents, results, chart | Evaluation Lead |
 | `docs/` | Architecture diagram, screenshots, demo video and recorder, final report | All |
 | `storage/nir/` | RAG Lead working files, RAGShield prototype, RAG overview slides | RAG Lead |
+| `check_setup.py` | Setup checker and installer with plain-language errors (standard library only) | All |
+| `conftest.py` | Keeps every pytest run offline (no Claude or Ollama calls) | All |
 | `CLAUDE.md` | Instructions given to the Claude coding agent (AI-assistance disclosure) | All |
 
 ## Limitations
