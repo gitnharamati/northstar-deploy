@@ -3,6 +3,6 @@ WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 COPY . .
-ENV HOST=0.0.0.0 PORT=7860 AGENT_LLM=auto PYTHONUNBUFFERED=1
-EXPOSE 7860
+ENV GRADIO_SERVER_NAME=0.0.0.0 GRADIO_SERVER_PORT=8080
+EXPOSE 8080
 CMD ["python", "dashboard/app.py"]
