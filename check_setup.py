@@ -74,11 +74,20 @@ def check_llm():
     gen = os.environ.get("RAG_GENERATOR", "").lower() or "(not set)"
     model = os.environ.get("RAG_LLM_MODEL")
     print(f"Baseline answer writer: RAG_GENERATOR={gen}")
+    if os.environ.get("AGENT_LLM", "").strip().lower() in ("anthropic", "claude"):
+        if not os.environ.get("ANTHROPIC_API_KEY"):
+            bad("AGENT_LLM=anthropic needs ANTHROPIC_API_KEY (the agent stays offline without it)")
+        if model and not model.startswith("claude"):
+            bad(f"AGENT_LLM=anthropic but RAG_LLM_MODEL={model} is not a Claude model; clear it or set a Claude model")
     if gen in ("(not set)", "auto"):
         ok("baseline uses the agent's LLM if one is connected, otherwise offline extractive answers")
         if os.environ.get("ANTHROPIC_API_KEY"):
-            warn("ANTHROPIC_API_KEY is set but the dashboard ignores it unless you opt in with  "
-                 + env_cmd("RAG_GENERATOR", "anthropic"))
+            if os.environ.get("AGENT_LLM", "").strip().lower() in ("anthropic", "claude"):
+                ok("AGENT_LLM=anthropic: Claude plans the agent's tools and writes both answers")
+            else:
+                warn("ANTHROPIC_API_KEY is set but the dashboard ignores it unless you opt in with  "
+                     + env_cmd("AGENT_LLM", "anthropic") + "  (agent + baseline) or  "
+                     + env_cmd("RAG_GENERATOR", "anthropic") + "  (baseline only)")
     elif gen == "anthropic":
         if not os.environ.get("ANTHROPIC_API_KEY"):
             bad("RAG_GENERATOR=anthropic needs ANTHROPIC_API_KEY")

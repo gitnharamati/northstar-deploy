@@ -24,11 +24,14 @@ cited answer → human approval for sensitive actions → audit, with a Gradio d
 - Sensitive answers (disabling controls, incident containment, account changes, external data transfer) require a
   named analyst's approval; documents with critical findings can never be released.
 - Log decisions to an append-only audit log; store question text as a hash.
-- Work offline by default; use Ollama / any OpenAI-compatible endpoint when reachable; fall back safely.
+- Work offline by default; use Ollama / any OpenAI-compatible endpoint when reachable, or Claude when asked for by
+  name (`AGENT_LLM=anthropic`); fall back safely.
 
 ## LLM backends and secrets
 - Never use a paid API just because its key exists in the environment. Claude is used only when
-  `RAG_GENERATOR=anthropic` is set; the dashboard banner must always name the baseline's answer writer and why.
+  `RAG_GENERATOR=anthropic` (baseline answers) or `AGENT_LLM=anthropic` (agent planner + writer, and the baseline
+  unless `RAG_GENERATOR` says otherwise) is set; `AGENT_LLM=auto` never picks Claude. The dashboard banner must
+  always name the agent's and the baseline's answer writer and why.
 - `RAG_LLM_MODEL` is shared by every backend (Claude, Ollama, OpenAI-compatible). Check model/backend combinations
   and explain a mismatch instead of sending a request that will fail.
 - Current Claude models (Sonnet 5.x, Opus 4.7+) reject a non-default `temperature`, `top_p` or `top_k` with
@@ -68,7 +71,7 @@ cited answer → human approval for sensitive actions → audit, with a Gradio d
 | Path | Purpose |
 |---|---|
 | `northstar_rag/` | RAG Lead's pipeline: ingestion, embeddings, retriever, generators, CLI (read-only) |
-| `trust_agent/` | rules.py (policy), scoring.py (trust), agent.py (tools + planners + gates), hitl.py, llm.py |
+| `trust_agent/` | rules.py (policy), scoring.py (trust), agent.py (tools + planners + gates), hitl.py, llm.py (Ollama/OpenAI + Claude clients) |
 | `dashboard/` | ui_logic.py (testable callbacks), app.py (Gradio layout), llm_help.py (LLM errors, Claude request) |
 | `evaluation/` | run_final_eval.py, heldout_docs.jsonl, results/ |
 | `docs/` | architecture.svg/png, record_demo.py (Playwright), screenshots/, demo/ |
@@ -93,3 +96,6 @@ README.md, with Windows (PowerShell) commands where they differ.
   opt-in Claude backend without sampling parameters, offline `conftest.py`, Windows setup notes in README.md.
 - 2026-11-23: agent tools reduced from five to four (`filter_context` merged into `assess_document_trust`) to meet
   the one-to-four-tools requirement; evaluation metrics unchanged.
+- 2026-11-26: opt-in Claude backend for the agent planner and writer (`AGENT_LLM=anthropic`,
+  `trust_agent/llm.py: ClaudeChatClient`) so the hosted dashboard can use an LLM without Ollama; banner explains why
+  Claude did not start; offline tests in `trust_agent/tests/test_claude_client.py`.

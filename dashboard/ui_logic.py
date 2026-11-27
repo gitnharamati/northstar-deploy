@@ -19,6 +19,7 @@ REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO))
 
 from trust_agent import load_agent  # noqa: E402
+from trust_agent import llm as agent_llm  # noqa: E402
 from trust_agent.paths import RUNTIME_DIR  # noqa: E402
 from trust_agent.scoring import TrustScorer  # noqa: E402
 
@@ -84,16 +85,19 @@ class Dashboard:
             return self.agent.llm, "same LLM as the agent"
         why = "no LLM connected"
         if os.environ.get("ANTHROPIC_API_KEY"):
-            why += f"; ANTHROPIC_API_KEY found but ignored, use {env_cmd('RAG_GENERATOR', 'anthropic')} to use Claude"
+            why += (f"; ANTHROPIC_API_KEY found but ignored, use {env_cmd('AGENT_LLM', 'anthropic')} "
+                    f"(agent + baseline) or {env_cmd('RAG_GENERATOR', 'anthropic')} (baseline only) to use Claude")
         return ExtractiveGenerator(), why
 
     # ------------------------------------------------------------------ header
     def mode_banner(self) -> str:
         if self.agent.llm is not None:
             m = f"Agent: LLM planner + writer <b>{E(self.agent.llm.name)}</b>"
+        elif agent_llm.LAST_NOTE and os.environ.get("AGENT_LLM", "auto").strip().lower() in ("anthropic", "claude"):
+            m = f"Agent: offline because Claude could not start: {E(agent_llm.LAST_NOTE)}"
         else:
             m = ("Agent: offline (deterministic planner + extractive answers; start Ollama and set "
-                 "AGENT_LLM=auto to let the LLM choose tools)")
+                 "AGENT_LLM=auto, or set AGENT_LLM=anthropic with an ANTHROPIC_API_KEY, to let the LLM choose tools)")
         m += f" · Baseline: <b>{E(self.baseline_name)}</b> ({E(self.baseline_why)})"
         return f"<div class='mode'>{m} · {len(self.reports)} documents indexed</div>"
 

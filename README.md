@@ -116,8 +116,33 @@ python dashboard/app.py
 - Current Claude models (Sonnet 5.x, Opus 4.7+) reject a non-default `temperature` with HTTP 400. The dashboard
   sends Claude requests without it (`dashboard/llm_help.py`). The RAG CLI (`python -m rag ask --generator anthropic`)
   still sends `temperature: 0` from `northstar_rag/rag/generator.py` and fails until that line is removed.
-- Claude writes only the baseline answers. The protected agent's planner still uses Ollama (or the offline planner).
+- `RAG_GENERATOR=anthropic` makes Claude write only the baseline answers. To let Claude run the protected agent too
+  (choose the tools and write the protected answer), use `AGENT_LLM=anthropic` instead, below.
 - "credit balance is too low" means the key's account has no credit; "authentication" means the key is wrong.
+
+### Run the agent on Claude (planner + writer, no Ollama needed)
+
+Use this on a server without a GPU (e.g. Render): Claude chooses the agent's tools and writes both the protected
+and the baseline answers. `AGENT_LLM=auto` never picks Claude, even when the key is set; you must ask for it.
+
+```powershell
+# Windows (PowerShell)
+$env:ANTHROPIC_API_KEY = "sk-ant-..."
+$env:AGENT_LLM = "anthropic"
+Remove-Item Env:RAG_GENERATOR, Env:RAG_LLM_MODEL -ErrorAction SilentlyContinue   # baseline follows the agent
+python dashboard\app.py        # banner: "Agent: LLM planner + writer anthropic:claude-sonnet-5-5"
+```
+
+```bash
+# macOS / Linux
+export ANTHROPIC_API_KEY=sk-ant-... AGENT_LLM=anthropic && unset RAG_GENERATOR RAG_LLM_MODEL
+python dashboard/app.py
+```
+
+On Render, set `ANTHROPIC_API_KEY` and `AGENT_LLM=anthropic` under the service's Environment tab and leave
+`RAG_GENERATOR` and `RAG_LLM_MODEL` unset. If the key is missing or `RAG_LLM_MODEL` names a non-Claude model, the
+banner says so and the agent stays offline. The planner still receives tool summaries only, never document text,
+and a failed Claude call falls back to the deterministic planner (`trust_agent/llm.py: ClaudeChatClient`).
 
 ### Run with a local LLM (the LLM chooses the tools)
 
