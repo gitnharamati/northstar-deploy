@@ -11,6 +11,9 @@ decision with evidence, and sends **sensitive recommendations to a human analyst
 **Target user:** a security analyst or SOC team responsible for an internal policy and playbook knowledge base,
 and the employees who ask it questions.
 
+**Gradio Online demo:** https://northstar-deploy.onrender.com/
+
+
 ## Results (33 test questions, 36 documents, 6 poisoned)
 
 | | Baseline RAG | Trust-level filter | **Protected agent** |
@@ -245,8 +248,8 @@ call on sensitive actions. The audit log stores hashed question text.
 | Chon Iao | 0469974 | Data Lead |
 | Nir Haramati (gitnharamati) | 0474218 | RAG Lead |
 | Yewen Li | 0462849 | Evaluation Lead |
-| Tanu Kamboj | | Agent Lead |
-| Bibek Thapa Magar | | App Lead |
+| Tanu Kamboj | 0477391 | Agent Lead |
+| Bibek Thapa Magar | 0474140 | App Lead |
 
 Supervisor: Farhad Abbasi Amiri (farhadabbasiamiri)
 
