@@ -166,7 +166,7 @@ def build(dash: Dashboard) -> gr.Blocks:
 
 def main():
     dash = Dashboard(os.environ.get("AGENT_LLM", "auto"))
-    host, port = os.environ.get("HOST", "127.0.0.1"), int(os.environ.get("PORT", 7860))
+    host, port = "0.0.0.0", int(os.environ.get("PORT", 7860))
     style = {"css": CSS, "theme": gr.themes.Soft()} if GRADIO_MAJOR >= 6 else {}
     print(f"NorthStar dashboard: Python {sys.version.split()[0]}, Gradio {gr.__version__}")
     print(f"Baseline answers: {dash.baseline_name} ({dash.baseline_why})")
