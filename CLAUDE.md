@@ -40,6 +40,8 @@ cited answer → human approval for sensitive actions → audit, with a Gradio d
   the likely cause and the setting that fixes it (`dashboard/llm_help.py`).
 - Never write API keys into code, config files, tests, logs, screenshots or commits. Read them from environment
   variables only.
+- A public deployment must require a login: `DASHBOARD_PASSWORD` (and optional `DASHBOARD_USER`) turns on Gradio's
+  sign-in page (`dashboard/ui_logic.py: dashboard_auth`). Same rule as keys: environment only, never in the repo.
 
 ## Compatibility and user-facing messages
 - Supported: Python 3.10–3.15 on Windows, macOS and Linux. Python 3.15 gets Gradio 6 (`requirements.txt` uses
@@ -99,3 +101,5 @@ README.md, with Windows (PowerShell) commands where they differ.
 - 2026-11-26: opt-in Claude backend for the agent planner and writer (`AGENT_LLM=anthropic`,
   `trust_agent/llm.py: ClaudeChatClient`) so the hosted dashboard can use an LLM without Ollama; banner explains why
   Claude did not start; offline tests in `trust_agent/tests/test_claude_client.py`.
+- 2026-11-27: optional dashboard login for public deployments (`DASHBOARD_PASSWORD`, `DASHBOARD_USER`), constant-time
+  check, start-up log says whether the login is on; tests in `dashboard/tests/test_dashboard.py`.

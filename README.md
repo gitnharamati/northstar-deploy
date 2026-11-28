@@ -147,6 +147,21 @@ On Render, set `ANTHROPIC_API_KEY` and `AGENT_LLM=anthropic` under the service's
 banner says so and the agent stays offline. The planner still receives tool summaries only, never document text,
 and a failed Claude call falls back to the deterministic planner (`trust_agent/llm.py: ClaudeChatClient`).
 
+### Require a login (any public deployment)
+
+A dashboard on a public address is open to anyone who finds the link, and with Claude every question is billed to
+your API key. Set a password on the host and the dashboard shows a sign-in page first:
+
+| Variable | Value |
+|---|---|
+| `DASHBOARD_PASSWORD` | the shared password (required to turn the login on) |
+| `DASHBOARD_USER` | optional user name, default `analyst` |
+
+On Render, add both under the service's **Environment** tab; the service redeploys and the login appears. Locally,
+nothing changes unless you set the variable (`$env:DASHBOARD_PASSWORD = "..."` in PowerShell,
+`export DASHBOARD_PASSWORD=...` in bash). The start-up log says `Login: required` or `Login: off`. The password is
+read from the environment only and is never written to code, logs or the audit trail.
+
 ### Run with a local LLM (the LLM chooses the tools)
 
 ```bash

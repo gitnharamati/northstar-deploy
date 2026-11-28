@@ -3,6 +3,7 @@
     python dashboard/app.py                 # http://127.0.0.1:7860
     AGENT_LLM=auto python dashboard/app.py  # use Ollama / OpenAI-compatible LLM if reachable (default)
     AGENT_LLM=none python dashboard/app.py  # force offline mode
+    DASHBOARD_PASSWORD=... python dashboard/app.py  # require a login (user "analyst" or DASHBOARD_USER)
 
 Tabs: Ask (baseline vs protected, evidence, tool trace, approval) · Document trust · Review queue ·
 Scan a document · Evaluation · Audit & monitoring.
@@ -28,7 +29,7 @@ except ImportError as exc:
              "If that install fails, run  python check_setup.py --install  for a plain-language diagnosis.")
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from ui_logic import EXAMPLES, SOURCES, Dashboard  # noqa: E402
+from ui_logic import EXAMPLES, SOURCES, Dashboard, dashboard_auth  # noqa: E402
 
 GRADIO_MAJOR = int(gr.__version__.split(".")[0])
 
@@ -170,6 +171,13 @@ def main():
     style = {"css": CSS, "theme": gr.themes.Soft()} if GRADIO_MAJOR >= 6 else {}
     print(f"NorthStar dashboard: Python {sys.version.split()[0]}, Gradio {gr.__version__}")
     print(f"Baseline answers: {dash.baseline_name} ({dash.baseline_why})")
+    auth = dashboard_auth()
+    if auth:
+        style.update(auth=auth, auth_message="NorthStar analyst dashboard: sign in with the analyst account.")
+        print(f"Login: required (user '{auth.user}', password from DASHBOARD_PASSWORD)")
+    else:
+        print("Login: off. Anyone who can reach this address can use the dashboard. "
+              "Set DASHBOARD_PASSWORD to require a login (needed on a public server).")
     try:
         build(dash).launch(server_name=host, server_port=port, **style)
     except OSError as exc:

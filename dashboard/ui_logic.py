@@ -5,6 +5,7 @@ shown as evidence, never rendered as markup or links.
 """
 from __future__ import annotations
 
+import hmac
 import html
 import json
 import sys
@@ -51,6 +52,29 @@ EXAMPLES = [
     "What is the password for the guest Wi-Fi network in the head office?",
 ]
 E = html.escape
+
+
+def dashboard_auth():
+    """Login check for Gradio's ``launch(auth=...)``, or None when no password is configured.
+
+    DASHBOARD_PASSWORD  required to turn the login on (set it on the host, e.g. Render's Environment tab)
+    DASHBOARD_USER      optional, default "analyst"
+
+    Without DASHBOARD_PASSWORD the dashboard stays open, as before, for local use. The password is read
+    from the environment only (never stored in code or logs) and compared in constant time.
+    """
+    password = os.environ.get("DASHBOARD_PASSWORD", "")
+    if not password:
+        return None
+    user = os.environ.get("DASHBOARD_USER", "").strip() or "analyst"
+
+    def check(username: str, given: str) -> bool:
+        ok_user = hmac.compare_digest((username or "").strip().encode(), user.encode())
+        ok_pass = hmac.compare_digest((given or "").encode(), password.encode())
+        return ok_user and ok_pass
+
+    check.user = user
+    return check
 
 
 class Dashboard:

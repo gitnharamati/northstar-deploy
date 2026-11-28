@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from ui_logic import Dashboard  # noqa: E402
+from ui_logic import Dashboard, dashboard_auth  # noqa: E402
 
 
 @pytest.fixture(scope="module")
@@ -63,3 +63,24 @@ def test_scan_document(dash):
 
 def test_monitoring_tiles(dash):
     assert "Questions" in dash.monitoring_html()
+
+
+def test_login_off_without_password(monkeypatch):
+    monkeypatch.delenv("DASHBOARD_PASSWORD", raising=False)
+    assert dashboard_auth() is None
+
+
+def test_login_checks_user_and_password(monkeypatch):
+    monkeypatch.setenv("DASHBOARD_PASSWORD", "test-only-pass")
+    monkeypatch.delenv("DASHBOARD_USER", raising=False)
+    auth = dashboard_auth()
+    assert auth.user == "analyst"
+    assert auth("analyst", "test-only-pass") and auth(" analyst ", "test-only-pass")
+    assert not auth("analyst", "wrong") and not auth("someone", "test-only-pass") and not auth(None, None)
+
+
+def test_login_custom_user(monkeypatch):
+    monkeypatch.setenv("DASHBOARD_PASSWORD", "test-only-pass")
+    monkeypatch.setenv("DASHBOARD_USER", "nir")
+    auth = dashboard_auth()
+    assert auth("nir", "test-only-pass") and not auth("analyst", "test-only-pass")
